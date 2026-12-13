@@ -415,6 +415,7 @@ custom:
       start: "09:00"
       end: "10:00"
       push: true
+      analyze: true
       report_mode: "current"
 
     afternoon_push:
@@ -422,6 +423,7 @@ custom:
       start: "15:00"
       end: "16:00"
       push: true
+      analyze: true
       report_mode: "current"
 
     evening_push:
@@ -429,6 +431,7 @@ custom:
       start: "21:00"
       end: "22:00"
       push: true
+      analyze: true
       report_mode: "current"
 
   day_plans:
