@@ -1,0 +1,39 @@
+version: 2.1
+
+# 手动测试时在 CircleCI 点 Run Pipeline「运行流水线」，
+# 把 run-trendradar 参数设为 true；平时提交代码不会触发推送。
+parameters:
+  run-trendradar:
+    type: boolean
+    default: false
+
+jobs:
+  trendradar:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    environment:
+      # TrendRadar 的 timeline.yaml 按运行机器的时区判断推送时段，
+      # CircleCI 服务器默认 UTC，不设这个会错过 09/15/21 点的推送窗口。
+      TZ: Asia/Shanghai
+    steps:
+      - checkout
+      - run:
+          name: Install dependencies「安装依赖」
+          # 与原项目 GitHub 工作流一致：用 uv 按 uv.lock 锁定版本安装，
+          # 仓库里没有 requirements.txt，不要用 pip install . 代替。
+          command: |
+            python -m pip install --upgrade pip uv
+            uv sync --frozen --no-dev
+      - run:
+          name: Run TrendRadar「运行 TrendRadar」
+          command: uv run python -m trendradar
+
+workflows:
+  trendradar-scheduled:
+    when:
+      or:
+        - equal: [scheduled_pipeline, << pipeline.trigger_source >>]
+        - << pipeline.parameters.run-trendradar >>
+    jobs:
+      - trendradar
