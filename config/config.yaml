@@ -81,6 +81,11 @@ platforms:
     - id: "tieba"
       name: "贴吧"
       expected_domain: "baidu.com"
+    - id: "hackernews"
+      name: "Hacker News（海外科技/AI讨论）"
+    - id: "v2ex"
+      name: "V2EX（程序员/AI讨论）"
+      expected_domain: "v2ex.com"
 
 
 
